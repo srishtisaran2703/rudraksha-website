@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Rudraksha Industrial Heating Solutions</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body class="bg-slate-50 font-sans">
+    <nav class="bg-white shadow-lg sticky top-0 z-50">
+        <div class="container mx-auto px-6 py-4 flex justify-between items-center">
+            <div class="text-2xl font-bold text-orange-600">RUDRAKSHA <span class="text-slate-800 text-lg uppercase tracking-widest">Industrial</span></div>
+            <a href="#quote" class="bg-orange-600 text-white px-5 py-2 rounded-full hover:bg-orange-700 transition">Get a Quote</a>
+        </div>
+    </nav>
+
+    <header class="relative bg-slate-900 py-24 text-white text-center">
+        <div class="container mx-auto px-6 relative z-10">
+            <h1 class="text-5xl font-extrabold mb-4">Industrial Heating & Sensors</h1>
+            <p class="text-xl text-slate-400 max-w-2xl mx-auto">High-precision manufacturing of Industrial Heaters and Heat Sensors for extreme environments.</p>
+        </div>
+    </header>
+
+    <section class="py-20 container mx-auto px-6 grid md:grid-cols-2 gap-10">
+        <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-orange-600">
+            <i class="fas fa-fire text-4xl text-orange-600 mb-4"></i>
+            <h3 class="text-2xl font-bold mb-2">Industrial Heaters</h3>
+            <p class="text-slate-600">Tubular, Immersion, and Band heaters engineered for durability.</p>
+        </div>
+        <div class="bg-white p-8 rounded-2xl shadow-sm border-t-4 border-blue-600">
+            <i class="fas fa-microchip text-4xl text-blue-600 mb-4"></i>
+            <h3 class="text-2xl font-bold mb-2">Heat Sensors</h3>
+            <p class="text-slate-600">RTDs and Thermocouples with ±0.1°C precision accuracy.</p>
+        </div>
+    </section>
+
+    <section id="quote" class="py-20 bg-slate-100">
+        <div class="max-w-xl mx-auto bg-white p-10 rounded-3xl shadow-xl">
+            <h2 class="text-3xl font-bold mb-6 text-center text-slate-800">Request a Technical Quote</h2>
+            <form id="contactForm" class="space-y-4">
+                <input type="text" id="name" placeholder="Full Name" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none" required>
+                <input type="email" id="email" placeholder="Email Address" class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none" required>
+                <textarea id="message" rows="4" placeholder="Describe your heating needs..." class="w-full p-4 border border-slate-200 rounded-xl focus:ring-2 focus:ring-orange-500 outline-none" required></textarea>
+                <button type="submit" class="w-full bg-slate-900 text-white py-4 rounded-xl font-bold hover:bg-orange-600 transition duration-300">SUBMIT INQUIRY</button>
+            </form>
+        </div>
+    </section>
+
+    <script>
+        document.getElementById('contactForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const payload = {
+                name: document.getElementById('name').value,
+                email: document.getElementById('email').value,
+                message: document.getElementById('message').value
+            };
+            try {
+                const res = await fetch('/api/inquiry', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify(payload)
+                });
+                const result = await res.json();
+                alert(result.message);
+                if(res.ok) e.target.reset();
+            } catch (err) {
+                alert("Server is not connected. Check VS Code terminal.");
+            }
+        });
+    </script>
+</body>
+</html>
